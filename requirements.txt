@@ -1,0 +1,12 @@
+langchain
+langchain-classic
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-openai
+langchain-pinecone
+pinecone
+rank_bm25
+python-dotenv
+tiktoken
+anthropic  # declarada para una futura extensión con generación de respuesta; no se usa en esta pre-entrega

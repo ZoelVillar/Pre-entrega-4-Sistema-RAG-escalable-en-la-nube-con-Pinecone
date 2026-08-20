@@ -1,0 +1,14 @@
+QUERY: '`sentence-transformers/all-MiniLM-L6-v2`,'
+  program-summary.md | pagina 201
+  program-summary.md | pagina 200
+  program-summary.md | pagina 199
+  program-summary.md | pagina 198
+  program-summary.md | pagina 197
+
+QUERY: '"sentence-transformers/all-MiniLM-L6-v2"'
+  entregable_modulo_3.md | pagina 7
+  program-summary.md | pagina 201
+  program-summary.md | pagina 199
+  program-summary.md | pagina 198
+  program-summary.md | pagina 197
+

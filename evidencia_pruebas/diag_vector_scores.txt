@@ -1,0 +1,20 @@
+ 1. 0.5158 | program-summary.md | pagina 63.0
+ 2. 0.5154 | entregable_modulo_4.md | pagina 9.0
+ 3. 0.4960 | program-summary.md | pagina 59.0
+ 4. 0.4864 | program-summary.md | pagina 61.0
+ 5. 0.4822 | program-summary.md | pagina 62.0
+ 6. 0.4724 | program-summary.md | pagina 65.0
+ 7. 0.4686 | program-summary.md | pagina 58.0
+ 8. 0.4605 | program-summary.md | pagina 79.0
+ 9. 0.4559 | program-summary.md | pagina 60.0
+10. 0.4516 | entregable_modulo_3.md | pagina 12.0 <-- pagina 12
+11. 0.4515 | program-summary.md | pagina 77.0
+12. 0.4447 | program-summary.md | pagina 95.0
+13. 0.4386 | entregable_modulo_3.md | pagina 11.0
+14. 0.4359 | program-summary.md | pagina 195.0
+15. 0.4348 | program-summary.md | pagina 78.0
+16. 0.4294 | program-summary.md | pagina 81.0
+17. 0.4258 | program-summary.md | pagina 70.0
+18. 0.4254 | program-summary.md | pagina 80.0
+19. 0.4221 | program-summary.md | pagina 102.0
+20. 0.4218 | program-summary.md | pagina 76.0

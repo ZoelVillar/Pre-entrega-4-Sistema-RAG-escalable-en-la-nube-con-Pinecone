@@ -1,0 +1,30 @@
+[
+  {
+    "pregunta": "¿Qué tipo de dato de Pydantic se usa para manejar las API keys de forma segura, evitando que aparezcan en los logs de error?",
+    "documento_id_esperado": "program-summary.md"
+  },
+  {
+    "pregunta": "¿Qué método de LangChain se usa para forzar que la salida de un LLM siga un esquema Pydantic definido?",
+    "documento_id_esperado": "program-summary.md"
+  },
+  {
+    "pregunta": "¿Qué clase de LangGraph deberías heredar para definir el State de un sistema multi-agente con historial de mensajes?",
+    "documento_id_esperado": "program-summary.md"
+  },
+  {
+    "pregunta": "¿Qué patrón de diseño implementé en mi cliente de LLM del Módulo 1 para poder intercambiar entre proveedores como OpenAI y Anthropic sin modificar la lógica de negocio?",
+    "documento_id_esperado": "entregable_modulo_1.md"
+  },
+  {
+    "pregunta": "¿Qué método usé para forzar que la salida de mi cadena LCEL del Módulo 2 siga un esquema Pydantic estricto?",
+    "documento_id_esperado": "entregable_modulo_2.md"
+  },
+  {
+    "pregunta": "¿Qué modelo de embeddings locales de HuggingFace usé en mi sistema RAG con ChromaDB del Módulo 3?",
+    "documento_id_esperado": "entregable_modulo_3.md"
+  },
+  {
+    "pregunta": "¿Qué modelo de embeddings de OpenAI usé para el índice de Pinecone en mi Pre-entrega 4?",
+    "documento_id_esperado": "entregable_modulo_4.md"
+  }
+]

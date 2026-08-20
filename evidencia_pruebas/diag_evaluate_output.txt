@@ -1,0 +1,35 @@
+🔧 Reconstruyendo chunks locales (BM25) y conectando a Pinecone (vectorial)...
+🧪 Evaluando sobre 7 preguntas del golden set...
+
+================================================================================
+✅ ¿Qué tipo de dato de Pydantic se usa para manejar las API keys de forma segura, evitando que aparezcan en los logs de error?
+   Esperado: program-summary.md | Recuperados: ['program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md']
+   Recall@5: 100% | Precision@5: 100%
+
+✅ ¿Qué método de LangChain se usa para forzar que la salida de un LLM siga un esquema Pydantic definido?
+   Esperado: program-summary.md | Recuperados: ['program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md']
+   Recall@5: 100% | Precision@5: 100%
+
+✅ ¿Qué clase de LangGraph deberías heredar para definir el State de un sistema multi-agente con historial de mensajes?
+   Esperado: program-summary.md | Recuperados: ['program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md']
+   Recall@5: 100% | Precision@5: 100%
+
+✅ ¿Qué patrón de diseño implementé en mi cliente de LLM del Módulo 1 para poder intercambiar entre proveedores como OpenAI y Anthropic sin modificar la lógica de negocio?
+   Esperado: entregable_modulo_1.md | Recuperados: ['program-summary.md', 'program-summary.md', 'program-summary.md', 'entregable_modulo_1.md', 'program-summary.md']
+   Recall@5: 100% | Precision@5: 20%
+
+❌ ¿Qué método usé para forzar que la salida de mi cadena LCEL del Módulo 2 siga un esquema Pydantic estricto?
+   Esperado: entregable_modulo_2.md | Recuperados: ['program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md', 'program-summary.md']
+   Recall@5: 0% | Precision@5: 0%
+
+❌ ¿Qué modelo de embeddings locales de HuggingFace usé en mi sistema RAG con ChromaDB del Módulo 3?
+   Esperado: entregable_modulo_3.md | Recuperados: ['program-summary.md', 'program-summary.md', 'entregable_modulo_4.md', 'program-summary.md', 'program-summary.md']
+   Recall@5: 0% | Precision@5: 0%
+
+✅ ¿Qué modelo de embeddings de OpenAI usé para el índice de Pinecone en mi Pre-entrega 4?
+   Esperado: entregable_modulo_4.md | Recuperados: ['entregable_modulo_4.md', 'program-summary.md', 'entregable_modulo_4.md', 'program-summary.md', 'program-summary.md']
+   Recall@5: 100% | Precision@5: 40%
+
+================================================================================
+📊 RECALL@5 PROMEDIO:    71.4%
+📊 PRECISION@5 PROMEDIO: 51.4%

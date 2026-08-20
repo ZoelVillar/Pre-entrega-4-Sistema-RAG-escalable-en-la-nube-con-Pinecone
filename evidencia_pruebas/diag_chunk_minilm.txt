@@ -1,0 +1,106 @@
+--- entregable_modulo_3.md | pagina 7 ---
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Carga las variables definidas en ".env" al entorno del proceso.
+# En Colab esto se resolvía con getpass(); acá, con un archivo .env local.
+load_dotenv()
+
+# --- Rutas del proyecto -----------------------------------------------------
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+PERSIST_DIR = BASE_DIR / "vectorstore"
+
+# --- ChromaDB ----------------------------------------------------------------
+COLLECTION_NAME = "nimbusparts_architecture"
+
+# --- Embeddings ----------------------------------------------------------------
+# Modelo local (sentence-transformers), sin costo ni API key propia.
+# Se usa el MISMO modelo para indexar (ingest.py) y para consultar (rag_chain.py):
+# es el punto #1 de "errores comunes" de la consigna, y por eso vive acá y no
+# se redefine en ningún otro módulo.
+EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+
+# --- LLM generador (Anthropic) ------------------------------------------------
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
+ANTHROPIC_MODEL_NAME = os.environ.get("ANTHROPIC_MODEL_NAME", "claude-sonnet-5")
+
+if not ANTHROPIC_API_KEY:
+    raise RuntimeError(
+        "Falta ANTHROPIC_API_KEY en el entorno. Copiá .env.example a .env "
+        "y completá tu clave antes de correr el sistema."
+    )
+
+# --- Chunking ------------------------------------------------------------------
+# Mínimo pedido por la consigna: 500 tokens con 50 de overlap.
+CHUNK_SIZE_TOKENS = 500
+CHUNK_OVERLAP_TOKENS = 50
+
+# --- Retrieval -------------------------------------------------------------
+# top_k entre 3 y 5 según la consigna, para evitar el "contexto infinito".
+TOP_K = 4
+```
+
+### src/rag_chain.py
+
+```python
+"""Capa de Recuperación + Generación Grounded.
+
+Este módulo arma la cadena LCEL (prompt | llm | parser) y expone la función
+asíncrona ``get_rag_response``
+"""
+from __future__ import annotations
+
+--- entregable_modulo_3.md | pagina 12 ---
+## Arquitectura
+
+```
+data/            → 4 documentos .md sobre la arquitectura de NimbusParts
+src/config.py    → rutas, modelo de embeddings, modelo Anthropic, parámetros
+src/schemas.py   → contratos Pydantic (RespuestaLLM, RAGResponse)
+src/ingest.py    → carga, chunking (500 tokens / 50 overlap) y persistencia en ChromaDB
+src/rag_chain.py → retriever + prompt + LCEL chain + get_rag_response()
+src/main.py      → pruebas obligatorias + modo interactivo
+vectorstore/     → índice de ChromaDB persistido (se genera al correr, no se versiona)
+```
+
+El **modelo de embeddings** es local (`sentence-transformers/all-MiniLM-L6-v2`,
+vía `HuggingFaceEmbeddings`), porque Anthropic no expone una API (Utilizo siempre Anthropic) de
+embeddings propia. Es el mismo modelo, importado desde el mismo lugar
+(`config.EMBEDDING_MODEL_NAME`), tanto para indexar como para consultar —
+evita el "error #1" de la consigna: embeddings no coincidentes entre
+ingesta y consulta.
+
+## Requisitos
+
+- Python 3.12
+- Una API key de Anthropic (https://console.anthropic.com)
+
+## Instalación
+
+```bash
+# 1. Crear y activar un entorno virtual
+python3.12 -m venv venv
+source venv/bin/activate        # En Windows: venv\Scripts\activate
+
+# 2. Instalar dependencias
+pip install -r requirements.txt
+
+# 3. Configurar la API key
+cp .env.example .env
+# Editar .env y completar ANTHROPIC_API_KEY con tu clave real
+```
+
+## Ejecución
+
+Desde la raíz del proyecto (para que los imports `from src...` resuelvan
+correctamente):
+
+```bash
+python -m src.main
+```
+
+La primera corrida:
+

@@ -1,0 +1,14 @@
+PREGUNTA: ¿Qué modelo all-MiniLM-L6-v2 de sentence-transformers usé para los embeddings de mi RAG local?
+  entregable_modulo_3.md | pagina 11
+  program-summary.md | pagina 72
+  program-summary.md | pagina 80
+  program-summary.md | pagina 62
+  entregable_modulo_3.md | pagina 7
+
+PREGUNTA: ¿Qué modelo de embeddings locales de HuggingFace usé en mi sistema RAG con ChromaDB del Módulo 3?
+  program-summary.md | pagina 83
+  program-summary.md | pagina 80
+  program-summary.md | pagina 60
+  program-summary.md | pagina 82
+  program-summary.md | pagina 100
+
